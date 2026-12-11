@@ -1,6 +1,6 @@
 # calc — subcommand reference
 
-Read when the task needs a subcommand other than `eval`: constants, base/unit conversion, or any of the remaining subcommands.
+Read when the task needs a subcommand other than `eval` or `distribution`: constants, base/unit conversion, or any of the remaining subcommands.
 
 ## 2. physics-constant — physical constants
 
