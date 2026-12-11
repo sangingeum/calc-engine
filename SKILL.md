@@ -40,6 +40,11 @@ Safe evaluation via `simpleeval` (no Python `eval`/`exec`). Standard
 arithmetic operators (`+ - * / // % **`), comparison (`< <= > >= == !=`),
 and boolean (`and or not`) operators all work.
 
+**`**` is exponent; `^` is bitwise XOR** (simpleeval's operator table). `calc eval '2^3'`
+returns `1`, not `8` — a confidently wrong answer rather than an error, which corrupts a
+whole aggregation when it is used in a formula. Write `a**b` everywhere, and when a
+computed figure looks impossible, re-run the expression with `**` before doubting the model.
+
 **Functions — the exhaustive list (41):**
 
 | Category | Functions |
@@ -75,7 +80,10 @@ bare, two or more print `N: value` with the 1-based statement index. A failing
 statement prints `N: ErrorType: description` in its slot without aborting the
 rest (exit 1). `--precision` applies only when rendering, never to stored
 variables. **For any calculation with two or more steps, use a single compound
-call.**
+call.** **Statements are separate ARGV entries — `;` is not a separator.** One
+argument holding `a=1; a*2` is handed to the evaluator as a single expression:
+only the first statement's value is returned, the rest is dropped with just a
+stderr `MultipleExpressions` warning, and the partial answer looks like success.
 
 ```bash
 calc eval 'price=12500' 'qty=37' 'subtotal=price*qty' 'subtotal*1.1' --precision 2
